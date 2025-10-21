@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoveWireless Digitel - WiFi Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .info-item:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .info-label {
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .info-value {
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 10px;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .download-btn:active {
+            transform: translateY(0);
+        }
+        
+        .download-btn.secondary {
+            background: #6c757d;
+        }
+        
+        .requirements {
+            margin-top: 30px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .requirements h3 {
+            color: #856404;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .requirements ul {
+            color: #856404;
+            font-size: 14px;
+            list-style-position: inside;
+        }
+        
+        .requirements li {
+            margin-bottom: 5px;
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">📶</div>
+            <h1>MoveWireless Digitel</h1>
+            <p class="subtitle">Passpoint WiFi Profile Installation</p>
+        </div>
+        
+        <div class="info-box">
+            <div class="info-item">
+                <span class="info-label">Provider:</span>
+                <span class="info-value">Digitel Venezuela</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Network:</span>
+                <span class="info-value">move-wireless.com</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Authentication:</span>
+                <span class="info-value">EAP-SIM</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">IMSI Prefix:</span>
+                <span class="info-value">73402</span>
+            </div>
+        </div>
+        
+        <button class="download-btn" onclick="downloadProfile()">
+            📥 Download WiFi Profile
+        </button>
+        
+        <button class="download-btn secondary" onclick="downloadXML()">
+            📄 Download as XML (Alternative)
+        </button>
+        
+        <div id="status" class="status"></div>
+        
+        <div class="requirements">
+            <h3>⚠️ Requirements</h3>
+            <ul>
+                <li>Android device with Digitel SIM card</li>
+                <li>SIM card IMSI must start with 734002</li>
+                <li>Android 6.0 or higher recommended</li>
+                <li>WiFi Passpoint/Hotspot 2.0 support</li>
+            </ul>
+        </div>
+        
+        <div class="requirements" style="background: #d1ecf1; border-left-color: #0c5460; margin-top: 10px;">
+            <h3 style="color: #0c5460;">ℹ️ Installation Instructions</h3>
+            <ul style="color: #0c5460;">
+                <li>Tap the download button above</li>
+                <li>Open the downloaded file from notifications</li>
+                <li>Or go to Downloads folder and tap the file</li>
+                <li>Follow the on-screen prompts to install</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            Powered by MoveWireless • For support contact your network administrator
+        </div>
+    </div>
+
+    <script>
+        // MoveWireless Digitel Passpoint Profile XML
+        const PROFILE_XML = `<MgmtTree xmlns="syncml:dmddf1.2">
+  <VerDTD>1.2</VerDTD>
+  <Node>
+    <NodeName>PerProviderSubscription</NodeName>
+    <RTProperties>
+      <Type>
+        <DDFName>urn:wfa:mo:hotspot2dot0-perprovidersubscription:1.0</DDFName>
+      </Type>
+    </RTProperties>
+    <Node>
+      <NodeName>i001</NodeName>
+      <Node>
+        <NodeName>HomeSP</NodeName>
+        <Node>
+          <NodeName>FriendlyName</NodeName>
+          <Value>MoveWireless Digitel</Value>
+        </Node>
+        <Node>
+          <NodeName>FQDN</NodeName>
+          <Value>wlan.mnc002.mcc734.3gppnetwork.org</Value>
+        </Node>
+        <Node>
+          <NodeName>RoamingConsortiumOI</NodeName>
+          <Value>8C1F6467B4</Value>
+        </Node>
+      </Node>
+      <Node>
+        <NodeName>Credential</NodeName>
+        <Node>
+          <NodeName>Realm</NodeName>
+          <Value>wlan.mnc002.mcc734.3gppnetwork.org</Value>
+        </Node>
+        <Node>
+          <NodeName>SIM</NodeName>
+          <Node>
+            <NodeName>IMSI</NodeName>
+            <Value>73402*</Value>
+          </Node>
+          <Node>
+            <NodeName>EAPType</NodeName>
+            <Value>18</Value>
+          </Node>
+        </Node>
+      </Node>
+    </Node>
+  </Node>
+</MgmtTree>`;
+
+        function base64Encode(str) {
+            return btoa(unescape(encodeURIComponent(str)));
+        }
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = 'status ' + type;
+            statusDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function downloadProfile() {
+            try {
+                // Step 1: Base64 encode the XML profile
+                const b64xml = base64Encode(PROFILE_XML.trim());
+                
+                // Step 2: Create MIME multipart structure
+                // CRITICAL: Note the blank lines after "Content-Transfer-Encoding: base64"
+                const boundary = "{boundary}";
+                const output = 
+                    "Content-Type: multipart/mixed; boundary=" + boundary + "\n" +
+                    "Content-Transfer-Encoding: base64\n" +
+                    "\n" +  // <-- CRITICAL BLANK LINE!
+                    "--" + boundary + "\n" +
+                    "Content-Type: application/x-passpoint-profile\n" +
+                    "Content-Transfer-Encoding: base64\n" +
+                    "\n" +  // <-- CRITICAL BLANK LINE!
+                    b64xml + "\n" +
+                    "--" + boundary + "--";
+                
+                // Step 3: Base64 encode the entire MIME structure (PHP style double encoding)
+                const finalOutput = base64Encode(output);
+                
+                // Create blob and download
+                const blob = new Blob([finalOutput], { type: 'application/x-wifi-config' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'movewireless-digitel.conf';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+                
+                showStatus('✅ Profile downloaded! Check your downloads folder.', 'success');
+            } catch (error) {
+                showStatus('❌ Download failed. Please try the XML option.', 'error');
+                console.error('Download error:', error);
+            }
+        }
+
+        function downloadXML() {
+            try {
+                const blob = new Blob([PROFILE_XML], { type: 'application/xml' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'movewireless-digitel.xml';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+                
+                showStatus('✅ XML downloaded! Open it to install the profile.', 'success');
+            } catch (error) {
+                showStatus('❌ Download failed. Please refresh and try again.', 'error');
+                console.error('Download error:', error);
+            }
+        }
+
+        // Log page load
+        console.log('MoveWireless Digitel WiFi Profile Installer loaded');
+        console.log('Ready to download profiles');
+    </script>
+</body>
+</html>
